@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.7.0
+
+- Design "Claude" naeher an claude.ai: warmes Elfenbein (#faf9f5), warme Grautoene, Terrakotta-Akzent (#b5532f, weiss darauf 4,95:1), Ueberschriften in Source Serif 4, Text Inter; dunkel warmes Anthrazit (#262624/#30302e) mit Akzent #d97757.
+
 ## v3.6.0
 
 - Zweites Gesamtdesign "Claude" (`src/theme-claude.css`, Klasse `theme-claude`): Inter/Space Grotesk, ruhige Grautoene mit Akzent Petrol, flacher Kopfbereich, feine Rahmen, eigene Hell/Dunkel-Tokens.

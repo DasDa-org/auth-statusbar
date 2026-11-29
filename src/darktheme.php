@@ -70,7 +70,7 @@ if (!function_exists('auth_dasda_theme_apply')) {
         }, $html, 1);
 
         if ($claude) {
-            $inject = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">'
+            $inject = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">'
                 . '<style id="auth-claude-theme" data-auth-tokens>' . $css . '</style>'
                 // Manche Apps setzen theme-dasda selbst (z. B. Bereichs-Design): im Claude-Design wieder entfernen
                 . '<script>(function(){var r=document.documentElement;function f(){if(r.classList.contains("theme-dasda")){r.classList.remove("theme-dasda");}}'

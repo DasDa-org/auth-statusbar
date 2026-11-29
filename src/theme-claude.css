@@ -1,8 +1,9 @@
 /*
  * Gesamtdesign "Claude" (Alternative zu "DAS DA Homepage", Wahl im Hamburger-Menue, Cookie auth_design=claude).
- * Gestaltungsregeln wie in Claude-Artefakten: Inter fuer Text, Space Grotesk fuer Ueberschriften, Grautoene mit
- * leichtem Farbstich zur Akzentfarbe, genau eine Akzentfarbe, feine Rahmen statt schwerer Schatten, flacher
- * Kopfbereich, sichtbarer Fokusrahmen, Hell und Dunkel ueber Tokens.
+ * Optik von claude.ai bzw. Claude-Artefakten: warmes Elfenbein als Grund, warme Grautoene, Terrakotta als einziger
+ * Akzent, Ueberschriften in einer Serifenschrift (Source Serif 4), Text in Inter, feine Rahmen statt Schatten,
+ * flacher Kopfbereich, sichtbarer Fokusrahmen; dunkel warmes Anthrazit. Alle Text/Grund-Paare WCAG AA
+ * (weiss auf Akzent 4,95:1, Text gedaempft 6,3:1, Eingaberahmen >= 3:1).
  * Wird nur ausgeliefert, wenn das Design gewaehlt ist (darktheme.php, auth_dasda_theme_apply); als data-auth-tokens
  * markiert, damit die automatische Dunkel-Umrechnung diese Werte nicht noch einmal umrechnet.
  */
@@ -10,75 +11,75 @@
 /* Layout: ruhige Flaechen, Struktur ueber Abstaende und 1-px-Linien, Akzent nur fuer Aktionen und Auswahl */
 html.theme-claude {
     color-scheme: light;
-    --ds-bg: #f4f6f5;
+    --ds-bg: #faf9f5;
     --ds-surface: #ffffff;
-    --ds-surface-2: #eef2f1;
-    --ds-border: #dfe5e3;
-    --ds-border-strong: #87938f;
-    --ds-text: #17201e;
-    --ds-text-muted: #55625e;
-    --ds-accent: #1d6f63;          /* weisser Text darauf 5,8:1 */
-    --ds-accent-hover: #155a50;
+    --ds-surface-2: #f5f4ed;
+    --ds-border: #e8e6dc;
+    --ds-border-strong: #8f8c82;
+    --ds-text: #141413;
+    --ds-text-muted: #5e5d59;
+    --ds-accent: #b5532f;          /* Terrakotta, weisser Text darauf 4,95:1 */
+    --ds-accent-hover: #9b4627;
     --ds-accent-text: #ffffff;
-    --ds-accent-soft: #e2f0ed;
-    --ds-header: #ffffff;
-    --ds-hover: rgba(23, 32, 30, 0.06);
-    --ds-focus: #1d6f63;
-    --ds-overlay: rgba(17, 24, 22, 0.45);
+    --ds-accent-soft: #f6e9e2;
+    --ds-header: #faf9f5;
+    --ds-hover: rgba(20, 20, 19, 0.05);
+    --ds-focus: #c6613f;
+    --ds-overlay: rgba(20, 20, 19, 0.4);
 
     --radius-sm: 6px;
     --radius-md: 8px;
-    --radius-lg: 10px;
-    --radius-xl: 12px;
-    --shadow-card: 0 1px 2px rgba(17, 24, 22, 0.05);
-    --shadow-modal: 0 16px 48px rgba(17, 24, 22, 0.22);
+    --radius-lg: 12px;
+    --radius-xl: 14px;
+    --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04);
+    --shadow-modal: 0 16px 48px rgba(20, 20, 19, 0.18);
 
-    --brand: #1d6f63;
-    --brand-hover: #155a50;
-    --brand-dark: #155a50;
-    --brand-light: #e2f0ed;
+    --brand: #c6613f;
+    --brand-hover: #9b4627;
+    --brand-dark: #9b4627;
+    --brand-light: #f6e9e2;
     --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    --font-display: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-display: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
 
-    --auth-sb-bg: #ffffff;
-    --auth-sb-fg: #17201e;
-    --auth-sb-muted: #55625e;
-    --auth-sb-border: #dfe5e3;
-    --auth-sb-hover: rgba(23, 32, 30, 0.06);
-    --auth-sb-focus: #1d6f63;
-    --auth-sb-badge-bg: #e2f0ed;
+    --auth-sb-bg: #faf9f5;
+    --auth-sb-fg: #141413;
+    --auth-sb-muted: #5e5d59;
+    --auth-sb-border: #e8e6dc;
+    --auth-sb-hover: rgba(20, 20, 19, 0.05);
+    --auth-sb-focus: #c6613f;
+    --auth-sb-badge-bg: #f0eee6;
 }
 
 html.auth-dark.theme-claude {
     color-scheme: dark;
-    --ds-bg: #121615;
-    --ds-surface: #1a201f;
-    --ds-surface-2: #202826;
-    --ds-border: #2b3532;
-    --ds-border-strong: #5d6b67;
-    --ds-text: #e6ecea;
-    --ds-text-muted: #9fb0ab;
-    --ds-accent: #5cc4b2;          /* dunkler Text darauf 8,9:1 */
-    --ds-accent-hover: #7dd3c4;
-    --ds-accent-text: #06201b;
-    --ds-accent-soft: #183430;
-    --ds-header: #1a201f;
-    --ds-hover: rgba(230, 236, 234, 0.08);
-    --ds-focus: #7dd3c4;
-    --ds-overlay: rgba(0, 0, 0, 0.6);
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6);
-    --brand: #5cc4b2;
-    --brand-hover: #7dd3c4;
-    --brand-dark: #7dd3c4;
-    --brand-light: #183430;
-    --auth-sb-bg: #1a201f;
-    --auth-sb-fg: #e6ecea;
-    --auth-sb-muted: #9fb0ab;
-    --auth-sb-border: #2b3532;
-    --auth-sb-hover: rgba(230, 236, 234, 0.08);
-    --auth-sb-focus: #7dd3c4;
-    --auth-sb-badge-bg: #183430;
+    --ds-bg: #262624;
+    --ds-surface: #30302e;
+    --ds-surface-2: #2b2b29;
+    --ds-border: #3e3e3a;
+    --ds-border-strong: #85837b;
+    --ds-text: #faf9f5;
+    --ds-text-muted: #a3a19a;
+    --ds-accent: #d97757;          /* dunkler Text darauf 5,6:1 */
+    --ds-accent-hover: #e38b6d;
+    --ds-accent-text: #1a1918;
+    --ds-accent-soft: #3f2f28;
+    --ds-header: #262624;
+    --ds-hover: rgba(250, 249, 245, 0.06);
+    --ds-focus: #d97757;
+    --ds-overlay: rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --brand: #d97757;
+    --brand-hover: #e38b6d;
+    --brand-dark: #e38b6d;
+    --brand-light: #3f2f28;
+    --auth-sb-bg: #262624;
+    --auth-sb-fg: #faf9f5;
+    --auth-sb-muted: #a3a19a;
+    --auth-sb-border: #3e3e3a;
+    --auth-sb-hover: rgba(250, 249, 245, 0.06);
+    --auth-sb-focus: #d97757;
+    --auth-sb-badge-bg: #3e3e3a;
 }
 
 /* ---------- Grundlage ---------- */
@@ -101,7 +102,8 @@ html.theme-claude h2,
 html.theme-claude h3,
 html.theme-claude .modal-header {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    letter-spacing: -0.005em;
     text-wrap: balance;
 }
 
@@ -133,8 +135,8 @@ html.theme-claude .ds-page-header {
 
 html.theme-claude .ds-page-header h1 {
     color: var(--ds-text);
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-size: 1.75rem;
+    font-weight: 500;
     text-transform: none;
 }
 
@@ -157,10 +159,10 @@ html.theme-claude .gruppe-kopf {
 }
 
 html.theme-claude .gruppe-kopf .toggle {
-    color: var(--ds-text);
+    color: var(--ds-text-muted);
     font-weight: 600;
-    font-size: 0.82em;
-    letter-spacing: 0.05em;
+    font-size: 0.78em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
@@ -177,6 +179,8 @@ html.theme-claude .btn {
     border-radius: var(--radius-md);
     font-weight: 500;
     box-shadow: none;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 html.theme-claude .btn-primary {
@@ -242,7 +246,7 @@ html.theme-claude .modal-content {
 }
 
 html.theme-claude .modal-header {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ds-text);
     text-transform: none;
 }
