@@ -194,6 +194,13 @@ if (!function_exists('auth_statusbar_menu_script')) {
             . 'document.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest("#authSbDarkMode");if(!d)return;'
             . 'var on=!document.documentElement.classList.contains("auth-dark");document.documentElement.classList.toggle("auth-dark",on);'
             . 'try{localStorage.setItem("auth_darkmode",on?"1":"0");}catch(x){}});'
+            // Designwahl: Cookie fuer die uebergeordnete Domain (alle Apps), sonst nur fuer diesen Host; dann neu laden
+            . 'document.addEventListener("click",function(e){var o=e.target.closest&&e.target.closest("[data-auth-design]");if(!o)return;'
+            . 'if(o.getAttribute("aria-pressed")==="true")return;var v=o.getAttribute("data-auth-design");'
+            . 'var c="auth_design="+v+";path=/;max-age=31536000;SameSite=Lax"+(location.protocol==="https:"?";Secure":"");'
+            . 'document.cookie="auth_design=;path=/;max-age=0";'
+            . 'var h=location.hostname.split(".");if(h.length>2&&!/^[0-9.]+$/.test(location.hostname)){document.cookie=c+";domain=."+h.slice(1).join(".");}'
+            . 'if(document.cookie.indexOf("auth_design="+v)<0){document.cookie=c;}location.reload();});'
             . 'function box(){return document.getElementById("authSbMenu");}'
             . 'function set(open){var m=box();if(!m)return;m.classList.toggle("is-open",open);'
             . 'var b=document.getElementById("authSbMenuBtn");if(b){b.setAttribute("aria-expanded",open?"true":"false");}}'
@@ -289,6 +296,16 @@ if (!function_exists('auth_statusbar_menu')) {
             . '<span class="auth-sb__icon auth-sb-dm-sun" aria-hidden="true">' . auth_statusbar_icon('sun') . '</span>'
             . '<span class="auth-sb__link-label auth-sb-dm-dark">Dark Mode</span>'
             . '<span class="auth-sb__link-label auth-sb-dm-light">Light Mode</span></button>';
+
+        // Gesamtdesign DAS DA | Claude (Cookie auth_design, gilt fuer alle Apps des Geraets; siehe darktheme.php)
+        $design = function_exists('auth_design_current') ? auth_design_current() : ((($_COOKIE['auth_design'] ?? '') === 'claude') ? 'claude' : 'dasda');
+        $extra .= '<div class="auth-sb-design" role="group" aria-label="Design">'
+            . '<span class="auth-sb-design__label">Design</span><span class="auth-sb-design__opts">';
+        foreach (['dasda' => 'DAS DA', 'claude' => 'Claude'] as $wert => $name) {
+            $extra .= '<button type="button" class="auth-sb-design__opt" data-auth-design="' . $wert . '" aria-pressed="'
+                . ($design === $wert ? 'true' : 'false') . '">' . $name . '</button>';
+        }
+        $extra .= '</span></div>';
 
         $account = '';
         if (!empty($bottom['usersUrl'])) {

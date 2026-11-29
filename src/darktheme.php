@@ -25,31 +25,60 @@ if (!function_exists('auth_darktheme_start')) {
     }
 }
 
+if (!function_exists('auth_design_current')) {
+    /**
+     * Gewaehltes Gesamtdesign: 'dasda' (Standard) oder 'claude'. Die Wahl trifft man im Hamburger-Menue; sie steht im
+     * Cookie auth_design (moeglichst fuer die uebergeordnete Domain, damit sie fuer alle Apps des Geraets gilt).
+     */
+    function auth_design_current(): string
+    {
+        return ($_COOKIE['auth_design'] ?? '') === 'claude' ? 'claude' : 'dasda';
+    }
+}
+
 if (!function_exists('auth_dasda_theme_apply')) {
     /**
-     * Zentrales Theme "DAS DA Homepage" (einziges Theme aller Anwendungen): Klasse theme-dasda am <html>,
-     * Schrift und theme-dasda.css vor </head>. Idempotent.
+     * Zentrales Gesamtdesign aller Anwendungen: "DAS DA Homepage" (theme-dasda) oder "Claude" (theme-claude) je nach
+     * auth_design_current(). Setzt die Klasse am <html> und fuegt Schrift und Theme-CSS vor </head> ein. Idempotent.
+     * Beim Claude-Design wird eine von der Anwendung selbst gesetzte Klasse theme-dasda entfernt (auch spaeter per Skript).
      */
     function auth_dasda_theme_apply(string $html): string
     {
-        if (stripos($html, 'id="auth-dasda-theme"') !== false || !preg_match('~<html\b[^>]*>~i', $html)) {
+        if (stripos($html, 'id="auth-dasda-theme"') !== false || stripos($html, 'id="auth-claude-theme"') !== false
+            || !preg_match('~<html\b[^>]*>~i', $html)) {
             return $html;
         }
-        $css = is_file(__DIR__ . '/theme-dasda.css') ? (string) file_get_contents(__DIR__ . '/theme-dasda.css') : '';
-        $html = (string) preg_replace_callback('~<html\b([^>]*)>~i', static function (array $m): string {
+        $claude = auth_design_current() === 'claude';
+        $klasse = $claude ? 'theme-claude' : 'theme-dasda';
+        $datei = __DIR__ . '/' . $klasse . '.css';
+        $css = is_file($datei) ? (string) file_get_contents($datei) : '';
+        $html = (string) preg_replace_callback('~<html\b([^>]*)>~i', static function (array $m) use ($klasse, $claude): string {
             $attrs = $m[1];
             if (preg_match('~\bclass=(["\'])(.*?)\1~i', $attrs)) {
-                if (!preg_match('~\btheme-dasda\b~', $attrs)) {
-                    $attrs = (string) preg_replace('~\bclass=(["\'])(.*?)\1~i', 'class=$1$2 theme-dasda$1', $attrs, 1);
+                if ($claude) {
+                    $attrs = (string) preg_replace_callback('~\bclass=(["\'])(.*?)\1~i', static function (array $c): string {
+                        return 'class=' . $c[1] . trim((string) preg_replace('~\s*\btheme-dasda\b~', '', $c[2])) . $c[1];
+                    }, $attrs, 1);
+                }
+                if (!preg_match('~\b' . $klasse . '\b~', $attrs)) {
+                    $attrs = (string) preg_replace('~\bclass=(["\'])(.*?)\1~i', 'class=$1$2 ' . $klasse . '$1', $attrs, 1);
                 }
             } else {
-                $attrs .= ' class="theme-dasda"';
+                $attrs .= ' class="' . $klasse . '"';
             }
             return '<html' . $attrs . '>';
         }, $html, 1);
 
-        $inject = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">'
-            . '<style id="auth-dasda-theme" data-auth-tokens>' . $css . '</style>';
+        if ($claude) {
+            $inject = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">'
+                . '<style id="auth-claude-theme" data-auth-tokens>' . $css . '</style>'
+                // Manche Apps setzen theme-dasda selbst (z. B. Bereichs-Design): im Claude-Design wieder entfernen
+                . '<script>(function(){var r=document.documentElement;function f(){if(r.classList.contains("theme-dasda")){r.classList.remove("theme-dasda");}}'
+                . 'f();try{new MutationObserver(f).observe(r,{attributes:true,attributeFilter:["class"]});}catch(e){}})();</script>';
+        } else {
+            $inject = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">'
+                . '<style id="auth-dasda-theme" data-auth-tokens>' . $css . '</style>';
+        }
 
         return (string) preg_replace('~</head>~i', str_replace(['\\', '$'], ['\\\\', '\\$'], $inject) . '</head>', $html, 1);
     }

@@ -1,0 +1,281 @@
+/*
+ * Gesamtdesign "Claude" (Alternative zu "DAS DA Homepage", Wahl im Hamburger-Menue, Cookie auth_design=claude).
+ * Gestaltungsregeln wie in Claude-Artefakten: Inter fuer Text, Space Grotesk fuer Ueberschriften, Grautoene mit
+ * leichtem Farbstich zur Akzentfarbe, genau eine Akzentfarbe, feine Rahmen statt schwerer Schatten, flacher
+ * Kopfbereich, sichtbarer Fokusrahmen, Hell und Dunkel ueber Tokens.
+ * Wird nur ausgeliefert, wenn das Design gewaehlt ist (darktheme.php, auth_dasda_theme_apply); als data-auth-tokens
+ * markiert, damit die automatische Dunkel-Umrechnung diese Werte nicht noch einmal umrechnet.
+ */
+
+/* Layout: ruhige Flaechen, Struktur ueber Abstaende und 1-px-Linien, Akzent nur fuer Aktionen und Auswahl */
+html.theme-claude {
+    color-scheme: light;
+    --ds-bg: #f4f6f5;
+    --ds-surface: #ffffff;
+    --ds-surface-2: #eef2f1;
+    --ds-border: #dfe5e3;
+    --ds-border-strong: #87938f;
+    --ds-text: #17201e;
+    --ds-text-muted: #55625e;
+    --ds-accent: #1d6f63;          /* weisser Text darauf 5,8:1 */
+    --ds-accent-hover: #155a50;
+    --ds-accent-text: #ffffff;
+    --ds-accent-soft: #e2f0ed;
+    --ds-header: #ffffff;
+    --ds-hover: rgba(23, 32, 30, 0.06);
+    --ds-focus: #1d6f63;
+    --ds-overlay: rgba(17, 24, 22, 0.45);
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 12px;
+    --shadow-card: 0 1px 2px rgba(17, 24, 22, 0.05);
+    --shadow-modal: 0 16px 48px rgba(17, 24, 22, 0.22);
+
+    --brand: #1d6f63;
+    --brand-hover: #155a50;
+    --brand-dark: #155a50;
+    --brand-light: #e2f0ed;
+    --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --font-display: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+
+    --auth-sb-bg: #ffffff;
+    --auth-sb-fg: #17201e;
+    --auth-sb-muted: #55625e;
+    --auth-sb-border: #dfe5e3;
+    --auth-sb-hover: rgba(23, 32, 30, 0.06);
+    --auth-sb-focus: #1d6f63;
+    --auth-sb-badge-bg: #e2f0ed;
+}
+
+html.auth-dark.theme-claude {
+    color-scheme: dark;
+    --ds-bg: #121615;
+    --ds-surface: #1a201f;
+    --ds-surface-2: #202826;
+    --ds-border: #2b3532;
+    --ds-border-strong: #5d6b67;
+    --ds-text: #e6ecea;
+    --ds-text-muted: #9fb0ab;
+    --ds-accent: #5cc4b2;          /* dunkler Text darauf 8,9:1 */
+    --ds-accent-hover: #7dd3c4;
+    --ds-accent-text: #06201b;
+    --ds-accent-soft: #183430;
+    --ds-header: #1a201f;
+    --ds-hover: rgba(230, 236, 234, 0.08);
+    --ds-focus: #7dd3c4;
+    --ds-overlay: rgba(0, 0, 0, 0.6);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --brand: #5cc4b2;
+    --brand-hover: #7dd3c4;
+    --brand-dark: #7dd3c4;
+    --brand-light: #183430;
+    --auth-sb-bg: #1a201f;
+    --auth-sb-fg: #e6ecea;
+    --auth-sb-muted: #9fb0ab;
+    --auth-sb-border: #2b3532;
+    --auth-sb-hover: rgba(230, 236, 234, 0.08);
+    --auth-sb-focus: #7dd3c4;
+    --auth-sb-badge-bg: #183430;
+}
+
+/* ---------- Grundlage ---------- */
+html.theme-claude body {
+    font-family: var(--font-ui);
+    background: var(--ds-bg);
+    color: var(--ds-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Die automatische Dunkel-Umrechnung (darktheme.php) schreibt App-Hintergruende als html.auth-dark:not(#authdt) body:
+   gleiche Spezifitaet, damit auch im Dunkeln der ruhige Grund gilt (Inline-Hintergruende der Apps bleiben vorrangig) */
+html.auth-dark.theme-claude:not(#authdt) body {
+    background: var(--ds-bg);
+    color: var(--ds-text);
+}
+
+html.theme-claude h1,
+html.theme-claude h2,
+html.theme-claude h3,
+html.theme-claude .modal-header {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+html.theme-claude ::selection {
+    background: var(--ds-accent-soft);
+    color: var(--ds-text);
+}
+
+html.theme-claude :focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+}
+
+html.theme-claude table,
+html.theme-claude .ds-table td {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Kopfbereich: flach, ohne Band ---------- */
+html.theme-claude .ds-page-header {
+    background: transparent;
+    color: var(--ds-text);
+    border-radius: 0;
+    padding: 6px 2px 14px;
+    border-bottom: 1px solid var(--ds-border);
+    box-shadow: none;
+    clip-path: none;
+}
+
+html.theme-claude .ds-page-header h1 {
+    color: var(--ds-text);
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-transform: none;
+}
+
+html.theme-claude .ds-page-header h1::after {
+    content: none;
+}
+
+/* ---------- Karten und Gruppen ---------- */
+html.theme-claude .ds-card {
+    background: var(--ds-surface);
+    border: 1px solid var(--ds-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+html.theme-claude .gruppe-kopf {
+    background: var(--ds-surface-2);
+    border-bottom: 1px solid var(--ds-border);
+    border-left: none;
+}
+
+html.theme-claude .gruppe-kopf .toggle {
+    color: var(--ds-text);
+    font-weight: 600;
+    font-size: 0.82em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ---------- Buttons und Eingaben ---------- */
+html.theme-claude .btn,
+html.theme-claude button,
+html.theme-claude input,
+html.theme-claude select,
+html.theme-claude textarea {
+    font-family: inherit;
+}
+
+html.theme-claude .btn {
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    box-shadow: none;
+}
+
+html.theme-claude .btn-primary {
+    background: var(--ds-accent);
+    color: var(--ds-accent-text);
+}
+
+html.theme-claude .btn-primary:hover {
+    background: var(--ds-accent-hover);
+}
+
+html.theme-claude .btn-secondary {
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-border);
+}
+
+html.theme-claude .btn-secondary:hover {
+    background: var(--ds-hover);
+    border-color: var(--ds-border-strong);
+}
+
+html.theme-claude input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+html.theme-claude select,
+html.theme-claude textarea {
+    border-radius: var(--radius-md);
+}
+
+html.theme-claude input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):focus,
+html.theme-claude select:focus,
+html.theme-claude textarea:focus {
+    border-color: var(--ds-accent);
+    outline: 2px solid var(--ds-accent-soft);
+    outline-offset: 0;
+}
+
+html.theme-claude input[type="checkbox"],
+html.theme-claude input[type="radio"] {
+    accent-color: var(--ds-accent);
+}
+
+html.theme-claude a {
+    color: var(--ds-accent);
+}
+
+html.theme-claude .auth-sb a,
+html.theme-claude .btn {
+    text-decoration: none;
+}
+
+/* ---------- Dialoge und Meldungen ---------- */
+html.theme-claude .modal {
+    background: var(--ds-overlay);
+}
+
+html.theme-claude .modal-content {
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    border: 1px solid var(--ds-border);
+    border-top: 1px solid var(--ds-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+}
+
+html.theme-claude .modal-header {
+    font-weight: 600;
+    color: var(--ds-text);
+    text-transform: none;
+}
+
+html.theme-claude .modal-header::after {
+    content: none;
+}
+
+html.theme-claude .toast {
+    border-radius: var(--radius-md);
+    font-family: var(--font-ui);
+}
+
+html.theme-claude .ds-fab,
+html.theme-claude button[class*="-fab"],
+html.theme-claude a[class*="-fab"] {
+    background: var(--ds-accent);
+    color: var(--ds-accent-text);
+    border-radius: 50%;
+}
+
+/* ---------- Obere Leiste und Menue ---------- */
+html.theme-claude .auth-sb {
+    font-family: var(--font-ui);
+}
+
+html.theme-claude .auth-sb-menu__panel {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-modal);
+}
+
+/* ---------- Designwahl im Menue ---------- */
+html.theme-claude .auth-sb-design__opt[aria-pressed="true"] {
+    background: var(--ds-accent);
+    color: var(--ds-accent-text);
+}

@@ -359,3 +359,50 @@ body.auth-sb-space-top {
 .auth-sb-menu__panel .auth-sb-menu__danger .auth-sb__link {
     color: #fca5a5 !important;
 }
+
+/* Designwahl im Menue: "Design  [DAS DA | Claude]" */
+.auth-sb-design {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 10px;
+}
+.auth-sb-design__label {
+    font-size: 13px;
+}
+.auth-sb-design__opts {
+    display: inline-flex;
+    border: 1px solid var(--auth-sb-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.auth-sb-design__opt {
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--auth-sb-fg);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.auth-sb-design__opt + .auth-sb-design__opt {
+    border-left: 1px solid var(--auth-sb-border);
+}
+.auth-sb-design__opt:hover {
+    background: var(--auth-sb-hover);
+}
+.auth-sb-design__opt[aria-pressed="true"] {
+    background: #0071a8;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: default;
+}
+.auth-sb-design__opt:focus-visible {
+    outline: 2px solid var(--auth-sb-focus);
+    outline-offset: -2px;
+}
+@media (max-width: 768px) {
+    .auth-sb-design__opt { min-height: 40px; }
+}

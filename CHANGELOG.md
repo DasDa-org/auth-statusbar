@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.6.0
+
+- Zweites Gesamtdesign "Claude" (`src/theme-claude.css`, Klasse `theme-claude`): Inter/Space Grotesk, ruhige Grautoene mit Akzent Petrol, flacher Kopfbereich, feine Rahmen, eigene Hell/Dunkel-Tokens.
+- Hamburger-Menue: Umschalter "Design: DAS DA | Claude". Die Wahl steht im Cookie `auth_design` (fuer die uebergeordnete Domain, also fuer alle Apps des Geraets) und wird serverseitig in `auth_dasda_theme_apply()` ausgewertet (`auth_design_current()`); ausgeliefert wird nur das gewaehlte Theme.
+- Im Claude-Design wird eine von der App selbst gesetzte Klasse `theme-dasda` entfernt.
+
 ## v3.5.2
 
 - Menue-Konfigurator ohne DAS-DA-Banner: Seitentitel nutzt `--ds-text` (war weiss auf hellem Grund).
