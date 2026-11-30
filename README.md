@@ -139,3 +139,8 @@ php -S localhost:8099 -t demo
 Zeigt vier Zustände (Admin, Nicht-Admin, App-Badge, schmaler Viewport) ohne Login/Docker.
 
 Siehe auch `MIGRATION.md` für ein Schritt-für-Schritt-Rezept zur Einbindung in ein bestehendes Projekt.
+
+## Suchstandard (`src/suche.js`)
+
+Wird mit dem Design-System inline ausgegeben und stellt `window.DaSuche` bereit (Syntax und API siehe Kopfkommentar der Datei und CHANGELOG v3.8.0).
+Apps bauen keine eigene Suchsyntax mehr: `DaSuche.treffer(q, text)` prüfen, `DaSuche.hervorheben(text, q)` markieren, `DaSuche.kompiliere(q).test(vorgefalteterText, true)` für große Listen mit vorberechnetem `DaSuche.fold(...)`-Text.

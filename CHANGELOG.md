@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.8.0
+
+- Gemeinsamer Suchstandard `src/suche.js` (global `DaSuche`, wird mit dem Design-System inline ausgegeben): UND per Leerzeichen/`&`/`+`/`UND`, ODER per `|`/`ODER`, NICHT per `-`/`!`, `"Wortgruppe"`, Klammern, `*` innerhalb von Wörtern, `^` Wortanfang; Umlaute, ß und Akzente werden angeglichen. Hervorhebung (`DaSuche.hervorheben`), Hilfedialog (F1 im Suchfeld, `DaSuche.hilfe()`), Fehlerhinweis bei offenen Klammern/Anführungszeichen. Alle `input[type=search]` werden automatisch angebunden (abschaltbar mit `data-suche="aus"`). Ersetzt die kopierten Funktionen `sucheTeile`/`sucheTreffer` in den Apps; `sucheTreffer(q, text)` bleibt als globaler Alias.
+
 ## v3.7.0
 
 - Design "Claude" naeher an claude.ai: warmes Elfenbein (#faf9f5), warme Grautoene, Terrakotta-Akzent (#b5532f, weiss darauf 4,95:1), Ueberschriften in Source Serif 4, Text Inter; dunkel warmes Anthrazit (#262624/#30302e) mit Akzent #d97757.

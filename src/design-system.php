@@ -52,7 +52,8 @@ if (!function_exists('auth_design_system_head')) {
 
         return '<style data-auth-tokens>' . auth_design_system_read('design-system.css') . '</style>'
             . auth_darkmode_head()
-            . '<script>' . auth_design_system_read('design-system.js') . '</script>';
+            . '<script>' . auth_design_system_read('design-system.js') . '</script>'
+            . '<script>' . auth_design_system_read('suche.js') . '</script>';
     }
 }
 
