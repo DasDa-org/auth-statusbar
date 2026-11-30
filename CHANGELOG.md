@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.8.1
+
+- `suche.js` wird mit dem Dunkelmodus-Kopf (`auth_darkmode_head()`) ausgegeben und steht damit auch Seiten ohne vollstaendiges Design-System zur Verfuegung (wochendisposition, systeminfo-tool); die Ausgabe in `auth_design_system_head()` entfaellt (dort ist sie ueber den Dunkelmodus-Kopf enthalten).
+
 ## v3.8.0
 
 - Gemeinsamer Suchstandard `src/suche.js` (global `DaSuche`, wird mit dem Design-System inline ausgegeben): UND per Leerzeichen/`&`/`+`/`UND`, ODER per `|`/`ODER`, NICHT per `-`/`!`, `"Wortgruppe"`, Klammern, `*` innerhalb von Wörtern, `^` Wortanfang; Umlaute, ß und Akzente werden angeglichen. Hervorhebung (`DaSuche.hervorheben`), Hilfedialog (F1 im Suchfeld, `DaSuche.hilfe()`), Fehlerhinweis bei offenen Klammern/Anführungszeichen. Alle `input[type=search]` werden automatisch angebunden (abschaltbar mit `data-suche="aus"`). Ersetzt die kopierten Funktionen `sucheTeile`/`sucheTreffer` in den Apps; `sucheTreffer(q, text)` bleibt als globaler Alias.
