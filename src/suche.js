@@ -34,7 +34,14 @@
     function fold(s) { return foldZeichen(s == null ? '' : s); }
     function foldLeer(s) { return fold(s).replace(/\s+/g, ' '); }
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    /* Achtung: Die Datei wird per PHP (preg_replace) in die Seite eingefügt; deshalb keine doppelten Backslashes
+       und kein $ vor { oder Ziffern im Quelltext. */
+    var BS = String.fromCharCode(92), SONDER = '.*+?^' + String.fromCharCode(36) + '{}()|[]' + BS;
+    function reEsc(s) {
+        var o = '';
+        for (var i = 0; i < s.length; i++) o += (SONDER.indexOf(s.charAt(i)) >= 0 ? BS : '') + s.charAt(i);
+        return o;
+    }
 
     /* ------------------------------------------------------------ Zerlegen */
     function zerlegen(q) {
@@ -74,8 +81,8 @@
         if (!tok.phrase) s = s.replace(/^\*+|\*+$/g, '');
         if (!s) return null;
         if (!tok.phrase && (anfang || s.indexOf('*') >= 0)) {
-            var q = s.split('*').map(reEsc).join('\\S*');
-            if (anfang) q = '(?<![\\p{L}\\p{N}])' + q;
+            var q = s.split('*').map(reEsc).join(BS + 'S*');
+            if (anfang) q = '(?<![' + BS + 'p{L}' + BS + 'p{N}])' + q;
             return { t: 'r', re: new RegExp(q, 'u'), quelle: q, s: s };
         }
         return { t: 's', s: s };

@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.8.2
+
+- Fix: `suche.js` wurde beim Einfuegen per `preg_replace` (Apps: `renderProtectedHtmlApp`) durch doppelte Backslashes und `${` verfaelscht (Syntaxfehler, `DaSuche` fehlte, Kontaktdatenbank blieb bei "Kontakte werden geladen"). Quelltext enthaelt diese Zeichenfolgen nicht mehr; Hinweis im Kopf der Datei.
+
 ## v3.8.1
 
 - `suche.js` wird mit dem Dunkelmodus-Kopf (`auth_darkmode_head()`) ausgegeben und steht damit auch Seiten ohne vollstaendiges Design-System zur Verfuegung (wochendisposition, systeminfo-tool); die Ausgabe in `auth_design_system_head()` entfaellt (dort ist sie ueber den Dunkelmodus-Kopf enthalten).
